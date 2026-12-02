@@ -2,7 +2,7 @@ export const siteContent = {
   "hero": {
     "name": "胡耀文",
     "greeting": "你好，我是胡耀文",
-    "summary": "我在电子科技大学读行政管理，是一名 AI 产品经理，也是成都通约科技联合创始人兼产品负责人。我和团队在做面向一级市场投资人的 AI 投研工具。",
+    "summary": "AI PM，做面向用户的产品。",
     "belief": "相信产品的价值最终由多少人真的在用来决定。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": "h17345250018",
@@ -154,8 +154,8 @@ export const englishContent = {
     "translation": "Hi, I'm Yaowen Hu"
   },
   "hero.summary": {
-    "source": "我在电子科技大学读行政管理，是一名 AI 产品经理，也是成都通约科技联合创始人兼产品负责人。我和团队在做面向一级市场投资人的 AI 投研工具。",
-    "translation": "I'm an AI product manager studying public administration at the University of Electronic Science and Technology of China. I'm also a co-founder and head of product at Tongyue Tech in Chengdu, where my team and I build AI research tools for private-market investors."
+    "source": "AI PM，做面向用户的产品。",
+    "translation": "AI product manager, building products for people."
   },
   "hero.belief": {
     "source": "相信产品的价值最终由多少人真的在用来决定。",
