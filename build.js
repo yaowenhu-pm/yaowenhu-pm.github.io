@@ -6,12 +6,14 @@ import { dirname, join } from "node:path";
 
 import { pages, pageMarkup } from "./js/pages.js";
 import { siteContent } from "./js/data.js";
+import { escapeHtml } from "./js/html.js";
 import { thoughts } from "./js/thoughts-data.js";
 import { validateThoughts } from "./js/components/thoughts.js";
 import { embeddedTranslations, ensureTranslations } from "./scripts/thought-translations.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const template = readFileSync(join(root, "index.html"), "utf8");
+const origin = `https://${readFileSync(join(root, "CNAME"), "utf8").trim()}`;
 const thoughtsPath = join(root, "thoughts/index.html");
 const translationsFile = process.argv.find((argument) => argument.startsWith("--translations="))?.slice("--translations=".length);
 const previousTranslations = existsSync(thoughtsPath) ? embeddedTranslations(readFileSync(thoughtsPath, "utf8")) : {};
@@ -53,13 +55,53 @@ const assets = `<!-- assets:start -->\n${styles.map((path) => `    <link rel="st
 const assetPattern = /<!-- assets:start -->[\s\S]*?<!-- assets:end -->|<link rel="stylesheet" href="\/?styles\/main\.css" \/>/;
 if (!assetPattern.test(template)) throw new Error("index.html 里没找到资源区块");
 
+const searchPattern = /<!-- search:start -->[\s\S]*?<!-- search:end -->/;
+if (!searchPattern.test(template)) throw new Error("index.html 里没找到搜索元数据区块");
+
+function searchMetadata(config) {
+  const url = new URL(config.path, origin).href;
+  const tags = [
+    `<title>${escapeHtml(config.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(config.description)}" />`,
+    `<link rel="canonical" href="${escapeHtml(url)}" />`,
+    `<meta property="og:title" content="${escapeHtml(config.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(config.description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(url)}" />`,
+    '<meta property="og:type" content="website" />'
+  ];
+  if (config.path === "/") {
+    const employer = siteContent.experiences.find(({ company }) => company === "成都通约科技");
+    const profile = {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${url}#profile`,
+      url,
+      name: config.title,
+      description: config.description,
+      mainEntity: {
+        "@type": "Person",
+        "@id": `${url}#person`,
+        name: siteContent.hero.name,
+        alternateName: ["Yaowen Hu", "胡耀文-PM", "胡耀文_PM", "yaowenhu_PM"],
+        url,
+        image: new URL(siteContent.hero.photo, url).href,
+        jobTitle: "AI 产品经理",
+        affiliation: { "@type": "CollegeOrUniversity", name: siteContent.education.school },
+        ...(employer && { worksFor: { "@type": "Organization", name: employer.company, alternateName: "通约科技" } }),
+        sameAs: siteContent.elsewhere.filter((item) => item.profile && item.url).map((item) => item.url)
+      }
+    };
+    tags.push(`<script type="application/ld+json">${JSON.stringify(profile).replaceAll("<", "\\u003c")}</script>`);
+  }
+  return ["<!-- search:start -->", ...tags, "<!-- search:end -->"].join("\n    ");
+}
+
 for (const [page, config] of Object.entries(pages)) {
   const markup = pageMarkup(page, thoughtTranslations).split("\n").map((line) => line.trimEnd()).join("\n");
   const app = `<div id="app" style="${styleVars}"><!-- prerender:start -->${markup}<!-- prerender:end --></div>`;
   const html = template
     .replace(appPattern, () => `${app}\n    `)
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${config.title}</title>`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${config.description}" />`)
+    .replace(searchPattern, () => searchMetadata(config))
     .replace(/<body[^>]*>/, () => `<body data-page="${page}">`)
     .replace(assetPattern, () => assets)
     .replace(/src="\/?js\/main\.js(?:\?[^"\s]*)?"/, () => `src="${imports["/js/main.js"]}"`);
@@ -68,3 +110,17 @@ for (const [page, config] of Object.entries(pages)) {
   writeFileSync(path, html);
   console.log(`已预渲染 ${config.file}`);
 }
+
+const sitemapPaths = [
+  ...Object.values(pages).map(({ path }) => path),
+  "/ai-product-playbook/",
+  "/pm-portfolio/"
+];
+const sitemapEntries = sitemapPaths.map((path) =>
+  `  <url><loc>${escapeHtml(new URL(path, origin).href)}</loc></url>`);
+writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries.join("\n")}
+</urlset>
+`);
+writeFileSync(join(root, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", origin).href}\n`);

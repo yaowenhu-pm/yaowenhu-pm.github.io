@@ -8,9 +8,9 @@ import { projectsSection } from "./components/projects.js";
 import { thoughtsSection } from "./components/thoughts.js";
 
 export const pages = {
-  experience: { path: "/", file: "index.html", title: "经历 · 胡耀文", description: "胡耀文的个人介绍、教育背景与工作经历。" },
-  work: { path: "/work/", file: "work/index.html", title: "作品 · 胡耀文", description: "胡耀文的作品，以及在别处找到我的方式。" },
-  thoughts: { path: "/thoughts/", file: "thoughts/index.html", title: "随想 · 胡耀文", description: "从朋友圈选一些文字，记录胡耀文日常的思考。" }
+  experience: { path: "/", file: "index.html", title: "胡耀文（Yaowen Hu）｜AI 产品经理 · 电子科技大学", description: "胡耀文（Yaowen Hu），AI 产品经理，电子科技大学行政管理专业在读，成都通约科技联合创始人兼产品负责人，和团队开发面向一级市场投资人的 AI 投研工具。" },
+  work: { path: "/work/", file: "work/index.html", title: "AI 产品作品｜胡耀文", description: "胡耀文的 AI 产品作品，包括 AI Product Playbook、开源 Agent Skills 和 TeamLink，可在这里查看项目与代码。" },
+  thoughts: { path: "/thoughts/", file: "thoughts/index.html", title: "产品与创业随想｜胡耀文", description: "胡耀文从朋友圈选出的个人随想，记录做 AI 产品、创业和在电子科技大学读书时的思考。" }
 };
 
 export function pageMarkup(page, thoughtTranslations = {}) {

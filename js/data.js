@@ -2,7 +2,7 @@ export const siteContent = {
   "hero": {
     "name": "胡耀文",
     "greeting": "你好，我是胡耀文",
-    "summary": "AI PM，做面向用户的产品。",
+    "summary": "我在电子科技大学读行政管理，是一名 AI 产品经理，也是成都通约科技联合创始人兼产品负责人。我和团队在做面向一级市场投资人的 AI 投研工具。",
     "belief": "相信产品的价值最终由多少人真的在用来决定。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": "h17345250018",
@@ -67,13 +67,19 @@ export const siteContent = {
     "title": "TeamLink",
     "description": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
     "url": "https://teamlink.yaowenhu.cn/"
+  },
+  {
+    "title": "产品经理作品集",
+    "description": "产品经历、代表作品和方法论。",
+    "url": "https://yaowenhu.cn/pm-portfolio/"
   }
   ],
   "elsewhere": [
   {
     "title": "GitHub",
     "description": "开源项目与代码。",
-    "url": "https://github.com/yaowenhu-pm"
+    "url": "https://github.com/yaowenhu-pm",
+    "profile": true
   },
   {
     "title": "公众号",
@@ -89,6 +95,30 @@ export const siteContent = {
     "title": "即刻",
     "description": "日常想法与动态。",
     "url": "https://okjk.co/NsEfZL"
+  },
+  {
+    "title": "LinkedIn",
+    "description": "职业经历和产品动态。",
+    "url": "https://www.linkedin.com/in/yaowen-hu-295954408/",
+    "profile": true
+  },
+  {
+    "title": "知乎",
+    "description": "AI 产品相关的文章和想法。",
+    "url": "https://www.zhihu.com/people/hjjgcgh",
+    "profile": true
+  },
+  {
+    "title": "掘金",
+    "description": "产品实践和技术笔记。",
+    "url": "https://juejin.cn/user/3053781050724009",
+    "profile": true
+  },
+  {
+    "title": "X",
+    "description": "产品和创业随想。",
+    "url": "https://x.com/y113800",
+    "profile": true
   }
   ],
   "education": {
@@ -124,8 +154,8 @@ export const englishContent = {
     "translation": "Hi, I'm Yaowen Hu"
   },
   "hero.summary": {
-    "source": "AI PM，做面向用户的产品。",
-    "translation": "AI product manager, building products for people."
+    "source": "我在电子科技大学读行政管理，是一名 AI 产品经理，也是成都通约科技联合创始人兼产品负责人。我和团队在做面向一级市场投资人的 AI 投研工具。",
+    "translation": "I'm an AI product manager studying public administration at the University of Electronic Science and Technology of China. I'm also a co-founder and head of product at Tongyue Tech in Chengdu, where my team and I build AI research tools for private-market investors."
   },
   "hero.belief": {
     "source": "相信产品的价值最终由多少人真的在用来决定。",
@@ -247,6 +277,14 @@ export const englishContent = {
     "source": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
     "translation": "A shared creative canvas: edit one landscape together through chat, drawing, and dragging."
   },
+  "projects.3.title": {
+    "source": "产品经理作品集",
+    "translation": "Product Management Portfolio"
+  },
+  "projects.3.description": {
+    "source": "产品经历、代表作品和方法论。",
+    "translation": "Product experience, selected projects, and working methods."
+  },
   "elsewhere.title": "Find me elsewhere",
   "elsewhere.0.description": {
     "source": "开源项目与代码。",
@@ -276,15 +314,39 @@ export const englishContent = {
     "source": "日常想法与动态。",
     "translation": "Everyday thoughts and updates."
   },
+  "elsewhere.4.description": {
+    "source": "职业经历和产品动态。",
+    "translation": "Professional experience and product updates."
+  },
+  "elsewhere.5.title": {
+    "source": "知乎",
+    "translation": "Zhihu"
+  },
+  "elsewhere.5.description": {
+    "source": "AI 产品相关的文章和想法。",
+    "translation": "Articles and notes on AI products."
+  },
+  "elsewhere.6.title": {
+    "source": "掘金",
+    "translation": "Juejin"
+  },
+  "elsewhere.6.description": {
+    "source": "产品实践和技术笔记。",
+    "translation": "Notes on product development and technology."
+  },
+  "elsewhere.7.description": {
+    "source": "产品和创业随想。",
+    "translation": "Notes on building products and startups."
+  },
   "thoughts.title": "Thoughts",
   "thoughts.intro": "Selected notes from my WeChat Moments, reflecting on everyday life.",
   "thoughts.empty": "No notes published yet.",
   "thoughts.languageNote": "Translated from the original Chinese.",
   "footer.copyright": "© Yaowen Hu",
-  "pages.experience.title": "Experience · Yaowen Hu",
-  "pages.experience.description": "Yaowen Hu's introduction, education, and work experience.",
-  "pages.work.title": "Work · Yaowen Hu",
-  "pages.work.description": "Projects by Yaowen Hu and places to find him online.",
-  "pages.thoughts.title": "Thoughts · Yaowen Hu",
-  "pages.thoughts.description": "Selected notes and everyday reflections by Yaowen Hu."
+  "pages.experience.title": "Yaowen Hu (胡耀文) | AI Product Manager",
+  "pages.experience.description": "Yaowen Hu studies public administration at the University of Electronic Science and Technology of China. He is an AI product manager and a co-founder and head of product at Tongyue Tech, building AI research tools for private-market investors.",
+  "pages.work.title": "AI Product Projects | Yaowen Hu",
+  "pages.work.description": "AI Product Playbook, open-source agent skills, and other projects by AI product manager Yaowen Hu.",
+  "pages.thoughts.title": "Notes on Products and Startups | Yaowen Hu",
+  "pages.thoughts.description": "Yaowen Hu's personal notes on building AI products, working at a startup, and studying at the University of Electronic Science and Technology of China."
 };

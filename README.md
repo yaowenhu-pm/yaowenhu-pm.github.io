@@ -1,6 +1,6 @@
 # yaowenhu-pm.github.io
 
-胡耀文的个人主页：**https://yaowenhu-pm.github.io**
+胡耀文（Yaowen Hu）的[个人主页](https://yaowenhu.cn/)。我在电子科技大学读行政管理，做 AI 产品，目前专注一级市场投研工具。
 
 零框架、零依赖的静态站，原生 ES Module 直接跑在 GitHub Pages 上。`build.js` 为三个独立网址生成各自的 HTML，搜索引擎和不执行 JS 的抓取工具也能直接读到正文。设计采用 760px 窄版心、黑白基调和文字优先的布局。
 

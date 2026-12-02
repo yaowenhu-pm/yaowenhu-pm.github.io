@@ -101,7 +101,7 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
   try {
     const components = ["education", "elsewhere", "experience", "footer", "header", "hero", "projects", "theme", "thoughts"];
     const styles = ["main", "tokens", "base", "layout", "components", "responsive", "editor"];
-    const files = ["build.js", "scripts/thought-translations.mjs", "index.html", "js/main.js", "js/i18n.js", "js/editor.js", "js/pages.js", "js/data.js", "js/thoughts-data.js", ...components.map((name) => `js/components/${name}.js`), ...styles.map((name) => `styles/${name}.css`)];
+    const files = ["CNAME", "build.js", "scripts/thought-translations.mjs", "index.html", "js/main.js", "js/i18n.js", "js/editor.js", "js/html.js", "js/pages.js", "js/data.js", "js/thoughts-data.js", ...components.map((name) => `js/components/${name}.js`), ...styles.map((name) => `styles/${name}.css`)];
     for (const path of files) {
       mkdirSync(dirname(join(fixture, path)), { recursive: true });
       writeFileSync(join(fixture, path), readFileSync(join(root, path)));
@@ -113,6 +113,11 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
     assert.ok(first.includes("Literal $&amp; and $` and $&#39; and $$"));
     assert.equal((first.match(/id="app"/g) || []).length, 1);
     const built = Object.fromEntries(Object.entries(pages).map(([page, config]) => [page, readFileSync(join(fixture, config.file), "utf8")]));
+    const origin = `https://${readFileSync(join(fixture, "CNAME"), "utf8").trim()}`;
+    const crawlFiles = Object.fromEntries(["robots.txt", "sitemap.xml"].map((name) => [name, readFileSync(join(fixture, name), "utf8")]));
+    assert.ok(crawlFiles["robots.txt"].includes(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml`));
+    assert.deepEqual([...crawlFiles["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]),
+      [...Object.values(pages).map(({ path }) => origin + path), origin + "/ai-product-playbook/", origin + "/pm-portfolio/"]);
     const assetMap = (html) => JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;
     const imports = assetMap(first);
     assert.equal(imports["/js/thoughts-data.js"], undefined);
@@ -124,7 +129,30 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
       assert.ok(html.includes(`src="${imports["/js/main.js"]}"`));
       assert.ok(html.indexOf('type="importmap"') < html.indexOf('type="module"'));
       assert.ok(html.includes(`<title>${pages[page].title}</title>`));
+      assert.ok(html.includes(`<meta name="description" content="${pages[page].description}" />`));
+      assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((match) => match[1]),
+        [origin + pages[page].path]);
+      assert.equal((html.match(/type="application\/ld\+json"/g) || []).length, page === "experience" ? 1 : 0);
     }
+    const readProfile = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const profile = readProfile(built.experience);
+    assert.equal(profile["@type"], "ProfilePage");
+    assert.equal(profile.mainEntity["@type"], "Person");
+    assert.equal(profile.mainEntity.name, "胡耀文");
+    assert.equal(profile.mainEntity.affiliation.name, "电子科技大学");
+    assert.equal(profile.mainEntity.jobTitle, "AI 产品经理");
+    assert.equal(profile.mainEntity.worksFor.name, "成都通约科技");
+    assert.deepEqual(profile.mainEntity.sameAs, [
+      "https://github.com/yaowenhu-pm",
+      "https://www.linkedin.com/in/yaowen-hu-295954408/",
+      "https://www.zhihu.com/people/hjjgcgh",
+      "https://juejin.cn/user/3053781050724009",
+      "https://x.com/y113800"
+    ]);
+    for (const profileUrl of profile.mainEntity.sameAs) {
+      assert.ok(built.work.includes(`href="${profileUrl}"`));
+    }
+    assert.equal(profile.mainEntity.url, origin + "/");
     assert.ok(!built.experience.includes('id="thoughts"'));
     assert.ok(!built.work.includes('id="experience"'));
     await import(`${pathToFileURL(join(fixture, "build.js")).href}?second`);
@@ -138,6 +166,9 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
     await import(`${pathToFileURL(join(fixture, "build.js")).href}?new-note`);
     for (const page of ["experience", "work"]) {
       assert.equal(readFileSync(join(fixture, pages[page].file), "utf8"), built[page]);
+    }
+    for (const [file, contents] of Object.entries(crawlFiles)) {
+      assert.equal(readFileSync(join(fixture, file), "utf8"), contents);
     }
     const updated = readFileSync(join(fixture, "thoughts/index.html"), "utf8");
     const outsideApp = (html) => html.replace(/<!-- prerender:start -->[\s\S]*?<!-- prerender:end -->/, "");
@@ -162,6 +193,16 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
     assert.equal(assetMap(versioned)["/js/main.js"], imports["/js/main.js"]);
     const componentCss = (html) => html.match(/href="(\/styles\/components\.css\?v=[a-f0-9]{12})"/)[1];
     assert.notEqual(componentCss(versioned), componentCss(first));
+    // Metadata may contain editorial punctuation or characters that end a tag.
+    const fixturePages = (await import(pathToFileURL(join(fixture, "js/pages.js")).href)).pages;
+    const special = 'Quote " & </title></script><meta name="extra">';
+    fixturePages.experience.title = special;
+    fixturePages.experience.description = special;
+    await import(`${pathToFileURL(join(fixture, "build.js")).href}?metadata`);
+    const head = readFileSync(join(fixture, "index.html"), "utf8").split("</head>")[0];
+    assert.ok(head.includes('Quote &quot; &amp; &lt;/title&gt;&lt;/script&gt;&lt;meta name=&quot;extra&quot;&gt;'));
+    assert.ok(!head.includes('<meta name="extra">'));
+    assert.equal(readProfile(head).name, special);
   } finally {
     globalThis.fetch = savedFetch;
     assert.ok(resolve(fixture).startsWith(resolve(prefix)));

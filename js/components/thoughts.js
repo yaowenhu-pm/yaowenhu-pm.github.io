@@ -1,10 +1,6 @@
 import { thoughts } from "../data.js";
 
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-}
+import { escapeHtml } from "../html.js";
 
 export function validateThoughts(entries) {
   if (!Array.isArray(entries)) throw new Error("随想必须是列表");
