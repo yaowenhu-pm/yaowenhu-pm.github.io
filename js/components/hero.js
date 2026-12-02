@@ -1,4 +1,5 @@
 import { siteContent } from "../data.js";
+import { escapeHtml } from "../html.js";
 import { text } from "../i18n.js";
 
 const icons = {
@@ -25,6 +26,7 @@ export function hero() {
         <h1 id="hero-title" data-edit="hero.greeting" data-i18n="hero.greeting">${content.greeting}</h1>
         <p class="hero-summary" data-edit="hero.summary" data-i18n="hero.summary">${content.summary}</p>
         <p class="hero-summary" data-edit="hero.belief" data-i18n="hero.belief">${content.belief}</p>
+        <p class="hero-summary" data-edit="hero.interests" data-i18n="hero.interests">${escapeHtml(content.interests ?? "")}</p>
         <div class="hero-actions hero-socials" role="group" aria-label="在别处找我" data-i18n-aria-label="social.label">
           ${socialLink("github", siteContent.elsewhere.find((item) => item.url?.includes("github.com")))}
           ${socialLink("xiaohongshu", siteContent.elsewhere.find((item) => /xiaohongshu|xhslink/.test(item.url || "")), "social.xiaohongshu")}

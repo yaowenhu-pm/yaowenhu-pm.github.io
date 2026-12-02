@@ -2,8 +2,9 @@ export const siteContent = {
   "hero": {
     "name": "胡耀文",
     "greeting": "你好，我是胡耀文",
-    "summary": "AI PM，做面向用户的产品。",
+    "summary": "做面向用户的产品。",
     "belief": "相信产品的价值最终由多少人真的在用来决定。",
+    "interests": "关注具身和脑机方向。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": "h17345250018",
     "photo": "assets/hero-photo.jpg"
@@ -154,12 +155,16 @@ export const englishContent = {
     "translation": "Hi, I'm Yaowen Hu"
   },
   "hero.summary": {
-    "source": "AI PM，做面向用户的产品。",
-    "translation": "AI product manager, building products for people."
+    "source": "做面向用户的产品。",
+    "translation": "I build products for people."
   },
   "hero.belief": {
     "source": "相信产品的价值最终由多少人真的在用来决定。",
     "translation": "I believe a product's value comes from how many people actually use it."
+  },
+  "hero.interests": {
+    "source": "关注具身和脑机方向。",
+    "translation": "I'm interested in embodied AI and brain-computer interfaces."
   },
   "hero.photo": "Photo of Yaowen Hu",
   "social.label": "Find me elsewhere",
