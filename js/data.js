@@ -68,11 +68,6 @@ export const siteContent = {
     "title": "TeamLink",
     "description": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
     "url": "https://teamlink.yaowenhu.cn/"
-  },
-  {
-    "title": "产品经理作品集",
-    "description": "产品经历、代表作品和方法论。",
-    "url": "https://yaowenhu.cn/pm-portfolio/"
   }
   ],
   "elsewhere": [
@@ -285,14 +280,6 @@ export const englishContent = {
   "projects.2.description": {
     "source": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
     "translation": "A shared creative canvas: edit one landscape together through chat, drawing, and dragging."
-  },
-  "projects.3.title": {
-    "source": "产品经理作品集",
-    "translation": "Product Management Portfolio"
-  },
-  "projects.3.description": {
-    "source": "产品经历、代表作品和方法论。",
-    "translation": "Product experience, selected projects, and working methods."
   },
   "elsewhere.title": "Find me elsewhere",
   "elsewhere.0.description": {
