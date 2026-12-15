@@ -14,7 +14,7 @@ export const siteContent = {
     "date": "2026.09 — 至今",
     "company": "成都通约科技",
     "role": "Co-founder & 产品负责人",
-    "summary": "",
+    "summary": "主导 AI 投研工具的设计与迭代，帮助一级市场投资人筛选项目、跟踪企业的融资和业务进展。",
     "points": []
   },
   {
@@ -204,6 +204,10 @@ export const englishContent = {
   "experiences.0.role": {
     "source": "Co-founder & 产品负责人",
     "translation": "Co-founder & Head of Product"
+  },
+  "experiences.0.summary": {
+    "source": "主导 AI 投研工具的设计与迭代，帮助一级市场投资人筛选项目、跟踪企业的融资和业务进展。",
+    "translation": "Lead the design and ongoing development of an AI research tool that helps private market investors screen deals and track funding rounds and business milestones."
   },
   "experiences.1.company": {
     "source": "潜入梦科技",
