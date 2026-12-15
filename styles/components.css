@@ -85,7 +85,7 @@ h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -0.015
 .email-panel p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
 .hero-photo { position: relative; width: clamp(170px, 24vw, 200px); aspect-ratio: 1; margin: 8px 0 0; flex-shrink: 0; overflow: hidden; border-radius: 50%; background: var(--fill); }
-.hero-photo img { position: absolute; left: -13.3%; top: -20.5%; width: 121%; height: 121%; max-width: none; object-fit: cover; }
+.hero-photo img { position: absolute; top: 0; left: -28.5%; width: 150%; height: 150%; max-width: none; object-fit: cover; }
 
 .experience-item { padding: 22px 0; border-bottom: 1px solid var(--hairline); }
 .experience-item:last-child { border-bottom: none; }
