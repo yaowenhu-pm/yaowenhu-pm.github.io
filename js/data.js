@@ -7,7 +7,7 @@ export const siteContent = {
     "interests": "关注具身和脑机方向。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": "h17345250018",
-    "photo": "assets/hero-photo.jpg?v=0b2fbd0dd3fe"
+    "photo": "assets/hero-photo.jpg"
   },
   "experiences": [
   {
