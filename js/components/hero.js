@@ -122,30 +122,29 @@ export function initContactDropdowns() {
       positionPanel(panel);
     }, { signal });
 
-    if (panel.classList.contains("wechat-contact")) {
-      let preview = false;
-      let leaveTimer;
-      panel.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return;
-        clearTimeout(leaveTimer);
-        if (!panel.open) {
-          preview = true;
-          panel.open = true;
-        }
-      }, { signal });
-      panel.addEventListener("pointerleave", () => {
-        // Allow the pointer to cross the gap between the icon and the card.
-        leaveTimer = setTimeout(() => {
-          if (preview) panel.open = false;
-        }, 180);
-      }, { signal });
-      panel.querySelector("summary").addEventListener("click", (event) => {
-        if (panel.open && preview) event.preventDefault();
-        preview = false;
-      }, { signal });
-      signal.addEventListener("abort", () => clearTimeout(leaveTimer), { once: true });
-      continue;
-    }
+    let preview = false;
+    let leaveTimer;
+    panel.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(leaveTimer);
+      if (!panel.open) {
+        preview = true;
+        panel.open = true;
+      }
+    }, { signal });
+    panel.addEventListener("pointerleave", () => {
+      // Allow the pointer to cross the gap between the icon and the card.
+      leaveTimer = setTimeout(() => {
+        if (preview) panel.open = false;
+      }, 180);
+    }, { signal });
+    panel.querySelector("summary").addEventListener("click", (event) => {
+      if (panel.open && preview) event.preventDefault();
+      preview = false;
+    }, { signal });
+    signal.addEventListener("abort", () => clearTimeout(leaveTimer), { once: true });
+
+    if (!panel.classList.contains("email-contact")) continue;
     const address = panel.querySelector("input");
     const status = panel.querySelector('[role="status"]');
     let copyRequest = 0;
