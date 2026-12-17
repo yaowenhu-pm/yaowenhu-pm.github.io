@@ -35,13 +35,10 @@ export function hero() {
         <p class="hero-summary" data-edit="hero.belief" data-i18n="hero.belief">${content.belief}</p>
         <p class="hero-summary" data-edit="hero.interests" data-i18n="hero.interests">${escapeHtml(content.interests ?? "")}</p>
         <div class="hero-actions hero-socials" role="group" aria-label="在别处找我" data-i18n-aria-label="social.label">
-          <details class="contact-dropdown">
-            <summary class="social-icon" aria-label="微信" data-i18n-aria-label="social.wechat">${icons.wechat}<span class="social-tooltip" data-i18n="social.wechat">微信</span></summary>
-            <div class="email-panel">
-              <label for="contact-wechat" data-i18n="contact.wechatId">微信号</label>
-              <input id="contact-wechat" type="text" value="${content.wechat}" readonly />
-              <button class="pill pill--light" id="copy-wechat" type="button" data-i18n="contact.copyWechat">复制微信号</button>
-              <p id="wechat-status" role="status" data-i18n="contact.wechatHint">可通过这个微信号找到我。</p>
+          <details class="wechat-contact contact-dropdown">
+            <summary class="social-icon" aria-label="微信" data-i18n-aria-label="social.wechat">${icons.wechat}</summary>
+            <div class="email-panel wechat-panel">
+              <img src="/${escapeHtml(content.wechat.qr)}" width="960" height="1424" alt="胡耀文的个人微信二维码" data-i18n-alt="social.wechatQr" />
             </div>
           </details>
           <details class="email-contact contact-dropdown">
@@ -93,11 +90,11 @@ export function initContactDropdowns() {
   contactListeners = new AbortController();
   const { signal } = contactListeners;
   const panels = [...document.querySelectorAll(".contact-dropdown")];
+  const header = document.querySelector(".site-header");
   const messages = {
-    bonjour: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 13 4 8a1.55 1.55 0 0 1 2.2-2.2l5 5-6-6a1.55 1.55 0 0 1 2.2-2.2l6 6-4.6-4.6A1.55 1.55 0 0 1 11 1.8l7 7-.8-4.5a1.55 1.55 0 0 1 3-.7l1.7 7.2a9 9 0 0 1-15.2 8.1L3 15.2a1.55 1.55 0 0 1 2.2-2.2l1.6 1.6M1 18q1 3 5 5M9 13l-2.5-2.5a1.55 1.55 0 0 0-2.2 2.2l2.5 2.5"/></svg>',
-  watcha: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5"/><g fill="var(--bg)"><path d="M1 9Q7 3 8 9q5 1 8 4 7 1 5 4l-2 .4q1 3-1 5.6H6a5 5 0 0 1-5-5Z"/><path d="m17 3 1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1Z"/></g><circle cx="6" cy="14" r="1"/><circle cx="12" cy="16" r="1"/><ellipse cx="8.4" cy="16.2" rx="1.4" ry="1.1"/><path d="M6 17q.5 1.7 2 0 0 1.8 1.8 1.3M5 9l.7-.7M17 15l1.4.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>',
-  email: { Hint: "可复制邮箱，在常用邮箱中写信。", Copied: "邮箱已复制，可在常用邮箱中粘贴收件人。", Fallback: "请长按或按 Ctrl/Cmd+C 复制已选中的邮箱。" },
-    wechat: { Hint: "可通过这个微信号找到我。", Copied: "微信号已复制。", Fallback: "请长按或按 Ctrl/Cmd+C 复制已选中的微信号。" }
+    Hint: "可复制邮箱，在常用邮箱中写信。",
+    Copied: "邮箱已复制，可在常用邮箱中粘贴收件人。",
+    Fallback: "请长按或按 Ctrl/Cmd+C 复制已选中的邮箱。"
   };
   function positionPanel(panel) {
     if (!panel.open) return;
@@ -105,7 +102,8 @@ export function initContactDropdowns() {
     const anchor = panel.parentElement.getBoundingClientRect();
     const viewportTop = window.visualViewport?.offsetTop || 0;
     const viewportBottom = viewportTop + (window.visualViewport?.height || window.innerHeight);
-    const above = Math.max(0, anchor.top - viewportTop - 22);
+    const visibleTop = Math.max(viewportTop, header?.getBoundingClientRect().bottom ?? 0);
+    const above = Math.max(0, anchor.top - visibleTop - 22);
     const below = Math.max(0, viewportBottom - anchor.bottom - 22);
     if (anchor.bottom < viewportTop || anchor.top > viewportBottom) {
       panel.open = false;
@@ -118,22 +116,47 @@ export function initContactDropdowns() {
     content.style.maxHeight = `${openAbove ? above : below}px`;
   }
   for (const panel of panels) {
-    const kind = panel.classList.contains("email-contact") ? "email" : "wechat";
+    panel.addEventListener("toggle", () => {
+      if (!panel.open) return;
+      for (const other of panels) if (other !== panel) other.open = false;
+      positionPanel(panel);
+    }, { signal });
+
+    if (panel.classList.contains("wechat-contact")) {
+      let preview = false;
+      let leaveTimer;
+      panel.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(leaveTimer);
+        if (!panel.open) {
+          preview = true;
+          panel.open = true;
+        }
+      }, { signal });
+      panel.addEventListener("pointerleave", () => {
+        // Allow the pointer to cross the gap between the icon and the card.
+        leaveTimer = setTimeout(() => {
+          if (preview) panel.open = false;
+        }, 180);
+      }, { signal });
+      panel.querySelector("summary").addEventListener("click", (event) => {
+        if (panel.open && preview) event.preventDefault();
+        preview = false;
+      }, { signal });
+      signal.addEventListener("abort", () => clearTimeout(leaveTimer), { once: true });
+      continue;
+    }
     const address = panel.querySelector("input");
     const status = panel.querySelector('[role="status"]');
     let copyRequest = 0;
     function showStatus(state) {
-      const key = `contact.${kind}${state}`;
+      const key = `contact.email${state}`;
       status.dataset.i18n = key;
-      status.textContent = text(key, messages[kind][state]);
+      status.textContent = text(key, messages[state]);
     }
     panel.addEventListener("toggle", () => {
       copyRequest += 1;
-      if (panel.open) {
-        for (const other of panels) if (other !== panel) other.open = false;
-        showStatus("Hint");
-        positionPanel(panel);
-      }
+      if (panel.open) showStatus("Hint");
     }, { signal });
     panel.querySelector("button").addEventListener("click", async () => {
       const request = ++copyRequest;

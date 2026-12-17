@@ -6,7 +6,7 @@ export const siteContent = {
     "belief": "相信产品的价值最终由多少人真的在用来决定。",
     "interests": "关注具身和脑机方向。",
     "email": "yaowen_hu@foxmail.com",
-    "wechat": "h17345250018",
+    "wechat": { "qr": "assets/wechat-personal-qr.png" },
     "bonjour": { "title": "Bonjour", "url": "https://bonjour.bio/bqn7t4" },
     "watcha": { "title": "观猹", "url": "https://watcha.cn/@yaowenhu" },
     "photo": "assets/hero-photo.jpg"
@@ -167,6 +167,7 @@ export const englishContent = {
   "social.label": "Find me elsewhere",
   "social.xiaohongshu": "REDnote",
   "social.wechat": "WeChat",
+  "social.wechatQr": "Personal WeChat QR code for Yaowen Hu",
   "social.official": "WeChat Official Account",
   "social.zhihu": "Zhihu",
   "social.jike": "Jike",
@@ -178,11 +179,6 @@ export const englishContent = {
   "contact.emailHint": "Copy the address and write to me in your preferred mail app.",
   "contact.emailCopied": "Email copied. Paste it into your mail app.",
   "contact.emailFallback": "Press Ctrl/Cmd+C or long-press to copy the selected address.",
-  "contact.wechatId": "WeChat ID",
-  "contact.copyWechat": "Copy WeChat ID",
-  "contact.wechatHint": "Find me on WeChat using this ID.",
-  "contact.wechatCopied": "WeChat ID copied.",
-  "contact.wechatFallback": "Press Ctrl/Cmd+C or long-press to copy the selected WeChat ID.",
   "education.title": "Education",
   "education.school": {
     "source": "电子科技大学",

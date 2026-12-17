@@ -77,6 +77,8 @@ h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -0.015
   background: var(--bg); color: var(--text);
 }
 .contact-dropdown[data-placement="above"] .email-panel { top: auto; bottom: calc(100% + 10px); }
+.wechat-panel { width: min(264px, calc(100vw - 44px)); padding: 0; background: white; }
+.wechat-panel img { display: block; width: 100%; height: auto; max-height: inherit; object-fit: contain; }
 .email-panel label { display: block; color: var(--muted); font-size: 13px; }
 .email-panel input {
   width: 100%; min-width: 0; margin: 6px 0 14px; padding: 8px 10px;
