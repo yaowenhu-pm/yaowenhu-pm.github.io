@@ -7,6 +7,8 @@ export const siteContent = {
     "interests": "关注具身和脑机方向。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": "h17345250018",
+    "bonjour": { "title": "Bonjour", "url": "https://bonjour.bio/bqn7t4" },
+    "watcha": { "title": "观猹", "url": "https://watcha.cn/@yaowenhu" },
     "photo": "assets/hero-photo.jpg"
   },
   "experiences": [
@@ -165,7 +167,10 @@ export const englishContent = {
   "social.label": "Find me elsewhere",
   "social.xiaohongshu": "REDnote",
   "social.wechat": "WeChat",
+  "social.official": "WeChat Official Account",
+  "social.zhihu": "Zhihu",
   "social.jike": "Jike",
+  "social.watcha": "Watcha",
   "contact.email": "Email",
   "contact.emailAddress": "Email address",
   "contact.copyEmail": "Copy email",

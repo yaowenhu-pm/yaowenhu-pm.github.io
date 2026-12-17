@@ -33,18 +33,21 @@ h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -0.015
 .hero-summary + .hero-summary { margin-top: 4px; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
-.hero-socials { position: relative; gap: 10px; margin-top: 22px; }
+.hero-socials {
+  position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 36px));
+  gap: clamp(3px, 5vw - 15px, 6px); margin-top: 20px;
+}
 .social-icon {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 42px; height: 42px; padding: 9px; border: 1px solid var(--hairline); border-radius: 12px;
+  width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--hairline); border-radius: 50%;
   color: var(--muted); background: transparent; cursor: pointer; list-style: none;
   transition: color 140ms ease, background-color 140ms ease;
 }
-.social-icon svg { width: 22px; height: 22px; flex-shrink: 0; }
+.social-icon svg { width: 57%; height: auto; flex-shrink: 0; }
 .social-icon:hover, .contact-dropdown[open] .social-icon { color: var(--text); background: var(--fill); }
 .social-icon::-webkit-details-marker { display: none; }
 .social-tooltip {
-  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: 1; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
   padding: 3px 8px; border-radius: 6px; background: var(--invert-bg); color: var(--invert-text);
   font-size: 12px; white-space: nowrap; pointer-events: none; visibility: hidden; opacity: 0;
 }

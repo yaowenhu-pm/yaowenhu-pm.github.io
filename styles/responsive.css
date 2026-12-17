@@ -26,3 +26,7 @@
   .nav-links { order: 3; width: 100%; }
   .nav-tools { margin-left: auto; }
 }
+
+@media (max-width: 359px) {
+  .hero-socials { grid-template-columns: repeat(5, 38px); gap: 8px; }
+}
