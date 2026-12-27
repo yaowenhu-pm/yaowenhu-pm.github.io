@@ -66,7 +66,10 @@ function parseSiteContent(source) {
 }
 
 function validContent(content) {
-  return content && typeof content === "object" && content.hero && content.about && Array.isArray(content.experiences) && Array.isArray(content.projects) && content.style;
+  const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  return isRecord(content)
+    && ["hero", "education", "footer", "style"].every((key) => isRecord(content[key]))
+    && ["experiences", "projects", "elsewhere"].every((key) => Array.isArray(content[key]));
 }
 
 export async function readSiteContent(token) {
@@ -84,7 +87,7 @@ export async function writeSiteContent(token, { content }) {
   const parsed = parseSiteContent(file.content);
   if (!parsed) return { error: "主页内容格式无法识别。", status: 500 };
   const nextBlock = `export const siteContent = ${JSON.stringify(content, null, 2)};`;
-  return writeFile(token, { path: "js/data.js", content: file.content.replace(parsed.block, nextBlock), sha: file.sha });
+  return writeFile(token, { path: "js/data.js", content: file.content.replace(parsed.block, () => nextBlock), sha: file.sha });
 }
 
 export async function uploadAsset(token, { name, data }) {

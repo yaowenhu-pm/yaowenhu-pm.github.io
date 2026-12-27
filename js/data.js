@@ -58,18 +58,23 @@ export const siteContent = {
   "projects": [
   {
     "title": "AI Product Playbook",
-    "description": "AI 产品经理的实践手册：产品判断、Prompt、Skill、Agent 和 AI 工作流沉淀。",
+    "description": "从三个产品问题开始读。怎样验证模型输出？任务超时后能重试吗？怎样判断团队真的用起来了？",
     "url": "https://yaowenhu.cn/ai-product-playbook/"
   },
   {
     "title": "Agent Skills 合集",
-    "description": "个人 Agent Skills 集合，Claude Code 即装即用。",
+    "description": "按要交付的成果选工具，从产品一页纸、需求文档到调研报告，每个工具都有使用说明。",
     "url": "https://github.com/yaowenhu-pm/yaowenhu-skills"
   },
   {
     "title": "TeamLink",
-    "description": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
+    "description": "拖动太阳，画一条落叶路线，再请朋友扫码，一起改变同一片风景。",
     "url": "https://teamlink.yaowenhu.cn/"
+  },
+  {
+    "title": "家长社区冷启动",
+    "description": "第一批内容从哪里来？回顾招募 30 位种子家长和分城上线的过程。作品集收录截至 2026 年 5 月的经历。",
+    "url": "https://yaowenhu.cn/pm-portfolio/"
   }
   ],
   "elsewhere": [
@@ -267,20 +272,28 @@ export const englishContent = {
   },
   "work.title": "Work",
   "projects.0.description": {
-    "source": "AI 产品经理的实践手册：产品判断、Prompt、Skill、Agent 和 AI 工作流沉淀。",
-    "translation": "A practical playbook for AI product managers: product judgment, prompts, skills, agents, and AI workflows."
+    "source": "从三个产品问题开始读。怎样验证模型输出？任务超时后能重试吗？怎样判断团队真的用起来了？",
+    "translation": "How do you check a model’s answer, decide when to retry a task, and tell whether a team has adopted a tool?"
   },
   "projects.1.title": {
     "source": "Agent Skills 合集",
     "translation": "Agent Skills Collection"
   },
   "projects.1.description": {
-    "source": "个人 Agent Skills 集合，Claude Code 即装即用。",
-    "translation": "A collection of personal agent skills, ready to install in Claude Code."
+    "source": "按要交付的成果选工具，从产品一页纸、需求文档到调研报告，每个工具都有使用说明。",
+    "translation": "Choose a skill for your next product brief, requirements document or research report. Each one includes a guide."
   },
   "projects.2.description": {
-    "source": "多人共创工具：通过对话、手绘和拖动，共同修改同一片风景。",
-    "translation": "A shared creative canvas: edit one landscape together through chat, drawing, and dragging."
+    "source": "拖动太阳，画一条落叶路线，再请朋友扫码，一起改变同一片风景。",
+    "translation": "Move the sun, draw a path for falling leaves, then invite a friend to join the same landscape with a QR code."
+  },
+  "projects.3.title": {
+    "source": "家长社区冷启动",
+    "translation": "Starting a parent community"
+  },
+  "projects.3.description": {
+    "source": "第一批内容从哪里来？回顾招募 30 位种子家长和分城上线的过程。作品集收录截至 2026 年 5 月的经历。",
+    "translation": "Where did the first posts come from? A look at recruiting 30 parents and launching city by city. This portfolio covers my work through May 2026."
   },
   "elsewhere.title": "Find me elsewhere",
   "elsewhere.0.description": {

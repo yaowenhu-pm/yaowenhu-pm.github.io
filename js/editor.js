@@ -243,7 +243,7 @@ async function publish() {
   Object.assign(initial, clone(siteContent));
   undoHistory.length = 0;
   updateToolbar();
-  status("已发布，主页正在更新。", "success");
+  status("资料已保存。请核对英文并重新构建静态页面。", "success");
 }
 
 function exit() {
