@@ -145,9 +145,9 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
     assert.deepEqual(profile.mainEntity.sameAs, [
       "https://github.com/yaowenhu-pm",
       "https://www.linkedin.com/in/yaowen-hu-295954408/",
+      "https://x.com/y113800",
       "https://www.zhihu.com/people/hjjgcgh",
-      "https://juejin.cn/user/3053781050724009",
-      "https://x.com/y113800"
+      "https://juejin.cn/user/3053781050724009"
     ]);
     for (const profileUrl of profile.mainEntity.sameAs) {
       assert.ok(built.work.includes(`href="${profileUrl}"`));

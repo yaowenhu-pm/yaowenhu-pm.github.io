@@ -10,7 +10,7 @@
   .section { padding-top: 48px; }
   .experience-item h3 { display: flex; flex-direction: column; gap: 2px; }
   .experience-role { margin-left: 0; }
-  .rowitem { flex-wrap: wrap; }
+  .rowitem { flex-wrap: wrap; row-gap: 4px; }
   .rowitem p { margin-left: 0; width: 100%; text-align: left; }
   .footer-row { flex-direction: column; align-items: flex-start; gap: 10px; }
   .thought-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; }
@@ -27,6 +27,7 @@
   .nav-tools { margin-left: auto; }
 }
 
-@media (max-width: 359px) {
-  .hero-socials { grid-template-columns: repeat(5, 38px); gap: 8px; }
+@media (max-width: 500px), (min-width: 621px) and (max-width: 734px) {
+  .hero-socials { grid-template-columns: repeat(6, minmax(0, 38px)); gap: 9px; }
+  .hero-socials > :nth-child(6n) .social-tooltip { left: auto; right: 0; transform: none; }
 }

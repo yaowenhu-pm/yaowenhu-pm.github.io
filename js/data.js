@@ -7,8 +7,6 @@ export const siteContent = {
     "interests": "关注具身和脑机方向。",
     "email": "yaowen_hu@foxmail.com",
     "wechat": { "qr": "assets/wechat-personal-qr.png" },
-    "bonjour": { "title": "Bonjour", "url": "https://bonjour.bio/bqn7t4" },
-    "watcha": { "title": "观猹", "url": "https://watcha.cn/@yaowenhu" },
     "photo": "assets/hero-photo.jpg"
   },
   "experiences": [
@@ -56,73 +54,120 @@ export const siteContent = {
   }
   ],
   "projects": [
-  {
-    "title": "AI Product Playbook",
-    "description": "从三个产品问题开始读。怎样验证模型输出？任务超时后能重试吗？怎样判断团队真的用起来了？",
-    "url": "https://yaowenhu.cn/ai-product-playbook/"
-  },
-  {
-    "title": "Agent Skills 合集",
-    "description": "按要交付的成果选工具，从产品一页纸、需求文档到调研报告，每个工具都有使用说明。",
-    "url": "https://github.com/yaowenhu-pm/yaowenhu-skills"
-  },
-  {
-    "title": "TeamLink",
-    "description": "拖动太阳，画一条落叶路线，再请朋友扫码，一起改变同一片风景。",
-    "url": "https://teamlink.yaowenhu.cn/"
-  },
-  {
-    "title": "家长社区冷启动",
-    "description": "第一批内容从哪里来？回顾招募 30 位种子家长和分城上线的过程。作品集收录截至 2026 年 5 月的经历。",
-    "url": "https://yaowenhu.cn/pm-portfolio/"
-  }
+    {
+      "title": "TeamLink",
+      "description": "拖动太阳，画出落叶的路线，邀请朋友扫码共创同一片风景。",
+      "url": "https://teamlink.yaowenhu.cn/"
+    },
+    {
+      "title": "AI Product Playbook",
+      "description": "从模型输出怎么验，到团队是否真在用，记录做 AI 产品时的判断。",
+      "url": "https://yaowenhu.cn/ai-product-playbook/"
+    },
+    {
+      "title": "Agent Skills 合集",
+      "description": "把写需求、做调研、核对数据的方法整理成可复用的 AI 技能。",
+      "url": "https://github.com/yaowenhu-pm/yaowenhu-skills"
+    },
+    {
+      "title": "角色小岛",
+      "description": "走上小岛、潜入水下或翻看卡片，对比四种呈现角色关系的交互。",
+      "url": "https://yaowenhu.cn/character-island-demo/"
+    },
+    {
+      "title": "GitHub 星榜",
+      "description": "按 AI、Agent 或编程语言找热门开源项目，看中文简介和排名变化。",
+      "url": "https://yaowenhu.cn/github-ranking-cn/"
+    },
+    {
+      "title": "公众号阅读工具",
+      "description": "把公众号文章保存为 Markdown，按主题整理成带原文出处的阅读报告。",
+      "url": "https://github.com/yaowenhu-pm/wechat-reader"
+    },
+    {
+      "title": "清水河校区漫游",
+      "description": "在浏览器里俯瞰电子科大清水河校区，也可以落到地面走一圈。",
+      "url": "https://yaowenhu.cn/uestc-minecraft/"
+    }
   ],
   "elsewhere": [
-  {
-    "title": "GitHub",
-    "description": "开源项目与代码。",
-    "url": "https://github.com/yaowenhu-pm",
-    "profile": true
-  },
-  {
-    "title": "公众号",
-    "description": "长文与 AI 实践记录。",
-    "qr": "assets/wechat-qr.jpg"
-  },
-  {
-    "title": "小红书",
-    "description": "AI 与产品内容分享。",
-    "url": "https://www.xiaohongshu.com/user/profile/688f37480000000028027ee6"
-  },
-  {
-    "title": "即刻",
-    "description": "日常想法与动态。",
-    "url": "https://okjk.co/NsEfZL"
-  },
-  {
-    "title": "LinkedIn",
-    "description": "职业经历和产品动态。",
-    "url": "https://www.linkedin.com/in/yaowen-hu-295954408/",
-    "profile": true
-  },
-  {
-    "title": "知乎",
-    "description": "AI 产品相关的文章和想法。",
-    "url": "https://www.zhihu.com/people/hjjgcgh",
-    "profile": true
-  },
-  {
-    "title": "掘金",
-    "description": "产品实践和技术笔记。",
-    "url": "https://juejin.cn/user/3053781050724009",
-    "profile": true
-  },
-  {
-    "title": "X",
-    "description": "产品和创业随想。",
-    "url": "https://x.com/y113800",
-    "profile": true
-  }
+    {
+      "icon": "wechat",
+      "title": "微信",
+      "url": "/#wechat",
+      "description": "查看个人微信二维码。"
+    },
+    {
+      "icon": "email",
+      "title": "邮箱",
+      "url": "/#email",
+      "description": "复制邮箱或给我写信。"
+    },
+    {
+      "icon": "github",
+      "title": "GitHub",
+      "description": "开源项目与代码。",
+      "url": "https://github.com/yaowenhu-pm",
+      "profile": true
+    },
+    {
+      "icon": "linkedin",
+      "title": "LinkedIn",
+      "description": "职业经历和产品动态。",
+      "url": "https://www.linkedin.com/in/yaowen-hu-295954408/",
+      "profile": true
+    },
+    {
+      "icon": "x",
+      "title": "X",
+      "description": "产品和创业随想。",
+      "url": "https://x.com/y113800",
+      "profile": true
+    },
+    {
+      "icon": "official",
+      "title": "公众号",
+      "description": "长文与 AI 实践记录。",
+      "qr": "assets/wechat-qr.jpg"
+    },
+    {
+      "icon": "xiaohongshu",
+      "title": "小红书",
+      "description": "AI 与产品内容分享。",
+      "url": "https://www.xiaohongshu.com/user/profile/688f37480000000028027ee6"
+    },
+    {
+      "icon": "zhihu",
+      "title": "知乎",
+      "description": "AI 产品相关的文章和想法。",
+      "url": "https://www.zhihu.com/people/hjjgcgh",
+      "profile": true
+    },
+    {
+      "icon": "jike",
+      "title": "即刻",
+      "description": "日常想法与动态。",
+      "url": "https://okjk.co/NsEfZL"
+    },
+    {
+      "icon": "bonjour",
+      "title": "Bonjour",
+      "url": "https://bonjour.bio/bqn7t4",
+      "description": "我的数字名片。"
+    },
+    {
+      "icon": "watcha",
+      "title": "观猹",
+      "url": "https://watcha.cn/@yaowenhu",
+      "description": "发现和体验 AI 产品。"
+    },
+    {
+      "icon": "juejin",
+      "title": "掘金",
+      "description": "产品实践和技术笔记。",
+      "url": "https://juejin.cn/user/3053781050724009",
+      "profile": true
+    }
   ],
   "education": {
     "school": "电子科技大学",
@@ -170,13 +215,8 @@ export const englishContent = {
   },
   "hero.photo": "Photo of Yaowen Hu",
   "social.label": "Find me elsewhere",
-  "social.xiaohongshu": "REDnote",
   "social.wechat": "WeChat",
   "social.wechatQr": "Personal WeChat QR code for Yaowen Hu",
-  "social.official": "WeChat Official Account",
-  "social.zhihu": "Zhihu",
-  "social.jike": "Jike",
-  "social.watcha": "Watcha",
   "contact.email": "Email",
   "contact.emailAddress": "Email address",
   "contact.copyEmail": "Copy email",
@@ -272,81 +312,133 @@ export const englishContent = {
   },
   "work.title": "Work",
   "projects.0.description": {
-    "source": "从三个产品问题开始读。怎样验证模型输出？任务超时后能重试吗？怎样判断团队真的用起来了？",
-    "translation": "How do you check a model’s answer, decide when to retry a task, and tell whether a team has adopted a tool?"
-  },
-  "projects.1.title": {
-    "source": "Agent Skills 合集",
-    "translation": "Agent Skills Collection"
+    "source": "拖动太阳，画出落叶的路线，邀请朋友扫码共创同一片风景。",
+    "translation": "Move the sun, trace a falling leaf and invite a friend by QR code to shape the same landscape."
   },
   "projects.1.description": {
-    "source": "按要交付的成果选工具，从产品一页纸、需求文档到调研报告，每个工具都有使用说明。",
-    "translation": "Choose a skill for your next product brief, requirements document or research report. Each one includes a guide."
+    "source": "从模型输出怎么验，到团队是否真在用，记录做 AI 产品时的判断。",
+    "translation": "A field guide to testing model outputs, designing AI features and measuring adoption."
+  },
+  "projects.2.title": {
+    "source": "Agent Skills 合集",
+    "translation": "Agent Skills"
   },
   "projects.2.description": {
-    "source": "拖动太阳，画一条落叶路线，再请朋友扫码，一起改变同一片风景。",
-    "translation": "Move the sun, draw a path for falling leaves, then invite a friend to join the same landscape with a QR code."
+    "source": "把写需求、做调研、核对数据的方法整理成可复用的 AI 技能。",
+    "translation": "Reusable AI workflows for writing specs, researching products and checking data."
   },
   "projects.3.title": {
-    "source": "家长社区冷启动",
-    "translation": "Starting a parent community"
+    "source": "角色小岛",
+    "translation": "Character Island"
   },
   "projects.3.description": {
-    "source": "第一批内容从哪里来？回顾招募 30 位种子家长和分城上线的过程。作品集收录截至 2026 年 5 月的经历。",
-    "translation": "Where did the first posts come from? A look at recruiting 30 parents and launching city by city. This portfolio covers my work through May 2026."
+    "source": "走上小岛、潜入水下或翻看卡片，对比四种呈现角色关系的交互。",
+    "translation": "Explore four ways to show how a relationship evolves, from island walks to card views."
+  },
+  "projects.4.title": {
+    "source": "GitHub 星榜",
+    "translation": "GitHub Rankings"
+  },
+  "projects.4.description": {
+    "source": "按 AI、Agent 或编程语言找热门开源项目，看中文简介和排名变化。",
+    "translation": "Browse popular repositories by topic or language, with Chinese summaries and rank changes."
+  },
+  "projects.5.title": {
+    "source": "公众号阅读工具",
+    "translation": "WeChat Reader"
+  },
+  "projects.5.description": {
+    "source": "把公众号文章保存为 Markdown，按主题整理成带原文出处的阅读报告。",
+    "translation": "Save WeChat articles as Markdown and turn them into reading reports with citations."
+  },
+  "projects.6.title": {
+    "source": "清水河校区漫游",
+    "translation": "Qingshuihe Campus"
+  },
+  "projects.6.description": {
+    "source": "在浏览器里俯瞰电子科大清水河校区，也可以落到地面走一圈。",
+    "translation": "Explore a block-built model of UESTC’s Qingshuihe campus from the air or on foot."
   },
   "elsewhere.title": "Find me elsewhere",
+  "elsewhere.0.title": {
+    "source": "微信",
+    "translation": "WeChat"
+  },
   "elsewhere.0.description": {
+    "source": "查看个人微信二维码。",
+    "translation": "View my WeChat QR code."
+  },
+  "elsewhere.1.title": {
+    "source": "邮箱",
+    "translation": "Email"
+  },
+  "elsewhere.1.description": {
+    "source": "复制邮箱或给我写信。",
+    "translation": "Copy my email address or write to me."
+  },
+  "elsewhere.2.description": {
     "source": "开源项目与代码。",
     "translation": "Open-source projects and code."
   },
-  "elsewhere.1.title": {
-    "source": "公众号",
-    "translation": "WeChat Official Account"
-  },
-  "elsewhere.1.description": {
-    "source": "长文与 AI 实践记录。",
-    "translation": "Long-form writing and notes on AI practice."
-  },
-  "elsewhere.2.title": {
-    "source": "小红书",
-    "translation": "REDnote"
-  },
-  "elsewhere.2.description": {
-    "source": "AI 与产品内容分享。",
-    "translation": "Writing about AI and products."
-  },
-  "elsewhere.3.title": {
-    "source": "即刻",
-    "translation": "Jike"
-  },
   "elsewhere.3.description": {
-    "source": "日常想法与动态。",
-    "translation": "Everyday thoughts and updates."
-  },
-  "elsewhere.4.description": {
     "source": "职业经历和产品动态。",
     "translation": "Professional experience and product updates."
   },
+  "elsewhere.4.description": {
+    "source": "产品和创业随想。",
+    "translation": "Notes on products and startups."
+  },
   "elsewhere.5.title": {
+    "source": "公众号",
+    "translation": "WeChat Official Account"
+  },
+  "elsewhere.5.description": {
+    "source": "长文与 AI 实践记录。",
+    "translation": "Long-form writing and notes on AI practice."
+  },
+  "elsewhere.6.title": {
+    "source": "小红书",
+    "translation": "REDnote"
+  },
+  "elsewhere.6.description": {
+    "source": "AI 与产品内容分享。",
+    "translation": "Writing about AI and products."
+  },
+  "elsewhere.7.title": {
     "source": "知乎",
     "translation": "Zhihu"
   },
-  "elsewhere.5.description": {
+  "elsewhere.7.description": {
     "source": "AI 产品相关的文章和想法。",
     "translation": "Articles and notes on AI products."
   },
-  "elsewhere.6.title": {
+  "elsewhere.8.title": {
+    "source": "即刻",
+    "translation": "Jike"
+  },
+  "elsewhere.8.description": {
+    "source": "日常想法与动态。",
+    "translation": "Everyday thoughts and updates."
+  },
+  "elsewhere.9.description": {
+    "source": "我的数字名片。",
+    "translation": "My digital business card."
+  },
+  "elsewhere.10.title": {
+    "source": "观猹",
+    "translation": "Watcha"
+  },
+  "elsewhere.10.description": {
+    "source": "发现和体验 AI 产品。",
+    "translation": "Exploring and trying AI products."
+  },
+  "elsewhere.11.title": {
     "source": "掘金",
     "translation": "Juejin"
   },
-  "elsewhere.6.description": {
+  "elsewhere.11.description": {
     "source": "产品实践和技术笔记。",
     "translation": "Notes on product development and technology."
-  },
-  "elsewhere.7.description": {
-    "source": "产品和创业随想。",
-    "translation": "Notes on building products and startups."
   },
   "thoughts.title": "Thoughts",
   "thoughts.intro": "Selected notes from my WeChat Moments, reflecting on everyday life.",
@@ -356,7 +448,7 @@ export const englishContent = {
   "pages.experience.title": "Yaowen Hu (胡耀文) | AI Product Manager",
   "pages.experience.description": "Yaowen Hu studies public administration at the University of Electronic Science and Technology of China. He is an AI product manager and a co-founder and head of product at Tongyue Tech, building AI research tools for private-market investors.",
   "pages.work.title": "AI Product Projects | Yaowen Hu",
-  "pages.work.description": "AI Product Playbook, open-source agent skills, and other projects by AI product manager Yaowen Hu.",
+  "pages.work.description": "Explore TeamLink, AI Product Playbook, Agent Skills, interactive prototypes and open-source tools by Yaowen Hu.",
   "pages.thoughts.title": "Notes on Products and Startups | Yaowen Hu",
   "pages.thoughts.description": "Yaowen Hu's personal notes on building AI products, working at a startup, and studying at the University of Electronic Science and Technology of China."
 };
