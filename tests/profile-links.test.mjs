@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import { siteContent, englishContent } from "../js/data.js";
 import { pageMarkup } from "../js/pages.js";
 
-test("the home icons match the work list and X follows LinkedIn", () => {
+test("contact buttons stay on the home page and the social links share the same order", () => {
   const home = pageMarkup("experience");
   const work = pageMarkup("work");
   const icons = [...home.matchAll(/class="social-icon"[^>]*? aria-label="([^"]+)"/g)].map((match) => match[1]);
   const list = [...work.matchAll(/<h3 data-edit="elsewhere\.[^>]+>([^<]+)<\/h3>/g)].map((match) => match[1]);
-  assert.deepEqual(icons, list);
+  assert.deepEqual(icons.slice(0, 2), ["微信", "邮箱"]);
+  assert.deepEqual(icons.slice(2), list);
+  assert.ok(!list.includes("微信") && !list.includes("邮箱"));
   assert.equal(new Set(icons).size, icons.length);
   const linkedin = icons.indexOf("LinkedIn");
   assert.ok(linkedin >= 0);
@@ -17,11 +19,7 @@ test("the home icons match the work list and X follows LinkedIn", () => {
   for (const item of siteContent.elsewhere) {
     const url = item.qr ? "/" + item.qr : item.url;
     assert.ok(work.includes('href="' + url + '"'));
-    if (url.startsWith("/#")) {
-      assert.ok(home.includes('<summary id="' + url.slice(2) + '"'));
-    } else {
-      assert.ok(home.includes('class="social-icon" href="' + url + '"'));
-    }
+    assert.ok(home.includes('class="social-icon" href="' + url + '"'));
   }
 });
 

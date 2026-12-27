@@ -34,8 +34,8 @@ h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -0.015
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
 .hero-socials {
-  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 34px));
-  gap: 4px; margin-top: 20px;
+  position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 36px));
+  gap: clamp(4px, 5vw - 15px, 6px); margin-top: 20px;
 }
 .social-icon {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
