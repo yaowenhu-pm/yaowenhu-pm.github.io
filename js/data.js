@@ -115,10 +115,10 @@ export const siteContent = {
       "url": "https://www.xiaohongshu.com/user/profile/688f37480000000028027ee6"
     },
     {
-      "icon": "zhihu",
-      "title": "知乎",
-      "description": "AI 产品相关的文章和想法。",
-      "url": "https://www.zhihu.com/people/hjjgcgh",
+      "icon": "bonjour",
+      "title": "Bonjour",
+      "description": "我的数字名片。",
+      "url": "https://bonjour.bio/bqn7t4",
       "profile": true
     },
     {
@@ -331,13 +331,9 @@ export const englishContent = {
     "source": "AI 与产品内容分享。",
     "translation": "Writing about AI and products."
   },
-  "elsewhere.5.title": {
-    "source": "知乎",
-    "translation": "Zhihu"
-  },
   "elsewhere.5.description": {
-    "source": "AI 产品相关的文章和想法。",
-    "translation": "Articles and notes on AI products."
+    "source": "我的数字名片。",
+    "translation": "My digital business card."
   },
   "elsewhere.6.title": {
     "source": "即刻",
