@@ -1,5 +1,11 @@
 export const thoughts = [
   {
+    "id": "note-20261231-b35aad16",
+    "date": "2026-12-31",
+    "title": "Notes on 2026",
+    "content": "Notes on 2026\n\nSam给YC是留下了一些好东西的，看他13年前写的东西，很多事情就是很自然的。\n\nhttps://blog.samaltman.com/advice-for-ambitious-19-year-olds\n\nRules are made for people who follow them.\n\n基础院周强老师讲要找到自己的使命，是make sense的，世界是很大的，找到自己的使命和要解决的问题是幸运的，对更多的人抱有更深的关切和善意。\n\n但过于着眼于眼前是一种阻碍，要有好的problem taste，解决足够重要的问题。\n\n时间是宝贵的，没有比时间和注意力更宝贵的东西了，在没那么重要的问题上浪费太多时间是令人遗憾的。\n\n平庸是一种重力，逃逸它。"
+  },
+  {
     "id": "note-20261126-45caf8e5",
     "date": "2026-11-26",
     "title": "从具身智能到脑机接口",
