@@ -89,6 +89,13 @@ export const siteContent = {
       "profile": true
     },
     {
+      "icon": "chatgpt",
+      "title": "ChatGPT",
+      "description": "我的 AI 实践与精选作品。",
+      "url": "https://chatgpt.com/u/yaowen_hu",
+      "profile": true
+    },
+    {
       "icon": "linkedin",
       "title": "LinkedIn",
       "description": "职业经历和产品动态。",
@@ -308,38 +315,42 @@ export const englishContent = {
     "translation": "Open-source projects and code."
   },
   "elsewhere.1.description": {
+    "source": "我的 AI 实践与精选作品。",
+    "translation": "Selected projects and how I work with AI."
+  },
+  "elsewhere.2.description": {
     "source": "职业经历和产品动态。",
     "translation": "Professional experience and product updates."
   },
-  "elsewhere.2.description": {
+  "elsewhere.3.description": {
     "source": "产品和创业随想。",
     "translation": "Notes on products and startups."
   },
-  "elsewhere.3.title": {
+  "elsewhere.4.title": {
     "source": "公众号",
     "translation": "WeChat Official Account"
   },
-  "elsewhere.3.description": {
+  "elsewhere.4.description": {
     "source": "长文与 AI 实践记录。",
     "translation": "Long-form writing and notes on AI practice."
   },
-  "elsewhere.4.title": {
+  "elsewhere.5.title": {
     "source": "小红书",
     "translation": "REDnote"
   },
-  "elsewhere.4.description": {
+  "elsewhere.5.description": {
     "source": "AI 与产品内容分享。",
     "translation": "Writing about AI and products."
   },
-  "elsewhere.5.description": {
+  "elsewhere.6.description": {
     "source": "我的数字名片。",
     "translation": "My digital business card."
   },
-  "elsewhere.6.title": {
+  "elsewhere.7.title": {
     "source": "即刻",
     "translation": "Jike"
   },
-  "elsewhere.6.description": {
+  "elsewhere.7.description": {
     "source": "日常想法与动态。",
     "translation": "Everyday thoughts and updates."
   },

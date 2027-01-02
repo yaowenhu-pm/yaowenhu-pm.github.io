@@ -144,6 +144,7 @@ test("build versions dependencies and preserves the Thoughts-only publishing bou
     assert.equal(profile.mainEntity.worksFor.name, "成都通约科技");
     assert.deepEqual(profile.mainEntity.sameAs, [
       "https://github.com/yaowenhu-pm",
+      "https://chatgpt.com/u/yaowen_hu",
       "https://www.linkedin.com/in/yaowen-hu-295954408/",
       "https://x.com/y113800",
       "https://bonjour.bio/bqn7t4"
