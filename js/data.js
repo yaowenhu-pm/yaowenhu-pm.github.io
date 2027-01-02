@@ -91,7 +91,7 @@ export const siteContent = {
     {
       "icon": "chatgpt",
       "title": "ChatGPT",
-      "description": "我的 AI 实践与精选作品。",
+      "description": "我的AI实践作品",
       "url": "https://chatgpt.com/u/yaowen_hu",
       "profile": true
     },
@@ -315,8 +315,8 @@ export const englishContent = {
     "translation": "Open-source projects and code."
   },
   "elsewhere.1.description": {
-    "source": "我的 AI 实践与精选作品。",
-    "translation": "Selected projects and how I work with AI."
+    "source": "我的AI实践作品",
+    "translation": "My AI projects."
   },
   "elsewhere.2.description": {
     "source": "职业经历和产品动态。",

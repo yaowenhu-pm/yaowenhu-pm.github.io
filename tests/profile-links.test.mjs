@@ -14,7 +14,7 @@ test("contact buttons stay on the home page and the social links share the same 
   assert.equal(new Set(icons).size, icons.length);
   assert.deepEqual(list.slice(0, 4), ["GitHub", "ChatGPT", "LinkedIn", "X"]);
   assert.equal(siteContent.elsewhere[1].url, "https://chatgpt.com/u/yaowen_hu");
-  assert.equal(siteContent.elsewhere[1].description, "我的 AI 实践与精选作品。");
+  assert.equal(siteContent.elsewhere[1].description, "我的AI实践作品");
   assert.match(home, /aria-label="ChatGPT"[^>]*><svg\b/);
   assert.doesNotMatch(home, /undefined<.*social-tooltip/);
   for (const item of siteContent.elsewhere) {
